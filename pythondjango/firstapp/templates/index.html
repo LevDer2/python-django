@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurants</title>
+  </head>
+  <body>
+    <h2>Add restaurant</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add restaurant</button>
+    </form>
+    <table border="1">
+      <tr>
+        <th>Address</th>
+        <th>Michelin Stars</th>
+        <th>Rating</th>
+        <th>Cuisine</th>
+      </tr>
+
+      {% for restaurant in restaurants %}
+      <tr>
+        <td>{{ restaurant.address }}</td>
+        <td>{{ restaurant.michelin_stars }}</td>
+        <td>{{ restaurant.rating }}</td>
+        <td>{{ restaurant.cuisine }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
